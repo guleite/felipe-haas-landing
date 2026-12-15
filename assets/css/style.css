@@ -480,6 +480,7 @@ section { position: relative; }
    ========================================================= */
 @media (max-width: 1100px) {
   .topo nav { display: none; }
+  .hero__acoes { flex-direction: column; align-items: flex-start; }
   .momentos__lista { grid-template-columns: 1fr 1fr 1fr; row-gap: 3rem; }
   .momentos__lista::before { display: none; }
   .juri__pilares { grid-template-columns: 1fr 1fr; }
@@ -520,7 +521,7 @@ section { position: relative; }
   .hero__conteudo { margin-top: -9rem; position: relative; }
   .hero__texto { margin: 0 auto; }
   .hero__sub { margin: 1.4rem auto 2rem; }
-  .hero__acoes { flex-direction: column; justify-content: center; }
+  .hero__acoes { flex-direction: column; justify-content: center; align-items: center; }
   .hero__assinatura { flex-direction: column; justify-content: center; text-align: center; gap: .7rem; }
   .hero__imprensa .wrap { flex-direction: column; justify-content: center; gap: 1rem; padding-top: 1.8rem; padding-bottom: 1.8rem; }
   .veiculos { justify-content: center; gap: .9rem 1.8rem; }
