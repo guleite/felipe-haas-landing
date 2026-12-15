@@ -37,6 +37,243 @@
     });
   }
 
+  /* ---------- Movimento e interações ---------- */
+  const emPe = window.matchMedia("(max-width: 760px), (max-width: 1100px) and (orientation: portrait)");
+  const ponteiroFino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Atraso em cascata para os grupos e para as fases
+  document.querySelectorAll("[data-revela-grupo]").forEach((g) => {
+    [...g.children].forEach((filho, i) => filho.style.setProperty("--i", i));
+  });
+  const trilha = document.querySelector("[data-trilha]");
+  const fasesEmLinha = trilha && !window.matchMedia("(max-width: 1100px)").matches;
+  if (trilha) {
+    [...trilha.children].forEach((li, i) => li.style.setProperty("--i", fasesEmLinha ? i : 0));
+  }
+
+  // Contagem dos números da seção Na mídia
+  const contar = (el) => {
+    const alvo = Number(el.dataset.conta);
+    const sufixo = el.dataset.sufixo || "";
+    if (reduz || !alvo) { el.textContent = alvo + sufixo; return; }
+    const inicio = performance.now();
+    const dur = 1800;
+    const passo = (t) => {
+      const p = Math.min(1, (t - inicio) / dur);
+      const v = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v + sufixo;
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+
+  const revelar = (el) => {
+    el.classList.add("is-visivel");
+    if (el.classList.contains("midia__numeros")) el.querySelectorAll("[data-conta]").forEach(contar);
+  };
+  const alvos = [
+    ...document.querySelectorAll("[data-revela], [data-revela-grupo], [data-holofote], .midia__titulo, .midia__palco"),
+  ];
+  if (trilha) {
+    if (fasesEmLinha) alvos.push(trilha);
+    else alvos.push(...trilha.children);
+  }
+  if (reduz || !("IntersectionObserver" in window)) {
+    alvos.forEach(revelar);
+  } else {
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        revelar(e.target);
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    alvos.forEach((el) => obs.observe(el));
+  }
+
+  // Paralaxe suave nas fotos grandes
+  const camadas = [
+    [document.querySelector(".hero__foto"), 0.18],
+    [document.querySelector(".juri__foto"), 0.12],
+    [document.querySelector(".midia__foto"), 0.12],
+    [document.querySelector(".final__foto"), 0.12],
+  ].filter(([el]) => el);
+  let pedido = 0;
+  const paralaxe = () => {
+    pedido = 0;
+    const h = window.innerHeight;
+    camadas.forEach(([el, f]) => {
+      if (emPe.matches) { el.style.transform = ""; return; }
+      const caixa = el.parentElement.getBoundingClientRect();
+      if (caixa.bottom < -200 || caixa.top > h + 200) return;
+      const centro = caixa.top + caixa.height / 2 - h / 2;
+      el.style.transform = `translate3d(0, ${(-centro * f).toFixed(1)}px, 0)`;
+    });
+  };
+  if (!reduz && camadas.length) {
+    window.addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(paralaxe); }, { passive: true });
+    window.addEventListener("resize", paralaxe);
+    paralaxe();
+  }
+
+  // Luz que acompanha o ponteiro no hero
+  if (!reduz && ponteiroFino && hero) {
+    const luzHero = hero.querySelector(".hero__luz");
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      luzHero.style.setProperty("--px", ((e.clientX - r.left) / r.width) * 100 + "%");
+      luzHero.style.setProperty("--py", ((e.clientY - r.top) / r.height) * 100 + "%");
+      hero.classList.add("is-luz");
+    });
+    hero.addEventListener("pointerleave", () => hero.classList.remove("is-luz"));
+  }
+
+  // Botões de luz com leve atração magnética
+  if (!reduz && ponteiroFino) {
+    document.querySelectorAll(".btn--luz:not(.whats-fixo)").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.18;
+        const y = (e.clientY - r.top - r.height / 2) * 0.3;
+        btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+  }
+
+  // Carrossel de matérias: arrastar, setas e barra de progresso
+  const carrossel = document.querySelector(".carrossel");
+  if (carrossel) {
+    const lista = carrossel.querySelector(".recortes");
+    const barraCar = document.querySelector(".carrossel__progresso i");
+    const [btnAnt, btnProx] = document.querySelectorAll("[data-carrossel]");
+    const atualizar = () => {
+      const max = carrossel.scrollWidth - carrossel.clientWidth;
+      const vis = carrossel.clientWidth / carrossel.scrollWidth;
+      const pos = max > 0 ? carrossel.scrollLeft / max : 0;
+      if (barraCar) {
+        barraCar.style.width = (vis * 100).toFixed(2) + "%";
+        barraCar.style.left = (pos * (1 - vis) * 100).toFixed(2) + "%";
+      }
+      if (btnAnt) btnAnt.disabled = carrossel.scrollLeft < 4;
+      if (btnProx) btnProx.disabled = carrossel.scrollLeft > max - 4;
+    };
+    const passoCarrossel = () => {
+      const item = lista.querySelector("li");
+      const gap = parseFloat(getComputedStyle(lista).columnGap) || 0;
+      return item ? item.getBoundingClientRect().width + gap : carrossel.clientWidth * 0.8;
+    };
+    document.querySelectorAll("[data-carrossel]").forEach((b) => {
+      b.addEventListener("click", () => {
+        carrossel.scrollBy({ left: Number(b.dataset.carrossel) * passoCarrossel(), behavior: reduz ? "auto" : "smooth" });
+      });
+    });
+    carrossel.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        carrossel.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * passoCarrossel(), behavior: reduz ? "auto" : "smooth" });
+      }
+    });
+    carrossel.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
+    atualizar();
+
+    // Arrastar com o mouse (no toque, a rolagem nativa já resolve)
+    let arrastando = false, moveu = false, x0 = 0, s0 = 0;
+    carrossel.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      arrastando = true; moveu = false; x0 = e.clientX; s0 = carrossel.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!arrastando) return;
+      const dx = e.clientX - x0;
+      if (!moveu && Math.abs(dx) > 6) { moveu = true; carrossel.classList.add("is-arrastando"); }
+      if (moveu) carrossel.scrollLeft = s0 - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!arrastando) return;
+      arrastando = false;
+      if (moveu) {
+        carrossel.classList.remove("is-arrastando");
+        // encaixa no cartão mais próximo
+        const p = passoCarrossel();
+        carrossel.scrollTo({ left: Math.round(carrossel.scrollLeft / p) * p, behavior: reduz ? "auto" : "smooth" });
+      }
+    });
+    carrossel.addEventListener("click", (e) => { if (moveu) { e.preventDefault(); moveu = false; } }, true);
+    carrossel.addEventListener("dragstart", (e) => e.preventDefault());
+  }
+
+  // Poeira no feixe de luz da seção Na mídia
+  const tela = document.querySelector(".midia__poeira");
+  if (tela && !reduz && tela.getContext) {
+    const ctx = tela.getContext("2d");
+    const palco = tela.parentElement;
+    let w = 0, h = 0, dpr = 1, ativo = false, quadro = 0;
+    const graos = [];
+    const medir = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = palco.clientWidth; h = palco.clientHeight;
+      tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const novoGrao = (inicio) => ({
+      x: w * (emPe.matches ? 0.2 + Math.random() * 0.7 : 0.55 + Math.random() * 0.42),
+      y: inicio ? Math.random() * h : -10,
+      r: 0.4 + Math.random() * 1.5,
+      v: 0.08 + Math.random() * 0.28,
+      d: (Math.random() - 0.5) * 0.18,
+      a: 0.15 + Math.random() * 0.55,
+      f: Math.random() * Math.PI * 2,
+    });
+    const desenhar = () => {
+      if (!ativo) return;
+      ctx.clearRect(0, 0, w, h);
+      graos.forEach((g, i) => {
+        g.y += g.v; g.x += g.d + Math.sin((g.y + g.f * 40) / 60) * 0.12; g.f += 0.02;
+        if (g.y > h + 10) graos[i] = novoGrao(false);
+        const brilho = g.a * (0.6 + 0.4 * Math.sin(g.f)) * Math.max(0, 1 - g.y / h);
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(236, 238, 244, ${brilho.toFixed(3)})`;
+        ctx.fill();
+      });
+      quadro = requestAnimationFrame(desenhar);
+    };
+    medir();
+    for (let i = 0; i < (emPe.matches ? 40 : 90); i++) graos.push(novoGrao(true));
+    window.addEventListener("resize", medir);
+    new IntersectionObserver((e) => {
+      ativo = e[0].isIntersecting;
+      cancelAnimationFrame(quadro);
+      if (ativo) quadro = requestAnimationFrame(desenhar);
+    }).observe(palco);
+  }
+
+  // FAQ: abrir e fechar com animação de altura
+  document.querySelectorAll(".faq__item").forEach((item) => {
+    const resumo = item.querySelector("summary");
+    const resposta = item.querySelector(".faq__resposta");
+    if (!resumo || !resposta || reduz || !resposta.animate) return;
+    let animando = false;
+    resumo.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (animando) return;
+      animando = true;
+      const ease = "cubic-bezier(.2, .7, .1, 1)";
+      if (item.open) {
+        const alt = resposta.offsetHeight;
+        resposta.animate([{ height: alt + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 380, easing: ease })
+          .onfinish = () => { item.open = false; animando = false; };
+      } else {
+        item.open = true;
+        const alt = resposta.offsetHeight;
+        resposta.animate([{ height: "0px", opacity: 0 }, { height: alt + "px", opacity: 1 }], { duration: 520, easing: ease })
+          .onfinish = () => { animando = false; };
+      }
+    });
+  });
+
   /* ---------- Ficha reservada ---------- */
   const form = document.getElementById("form-ficha");
   if (!form) return;

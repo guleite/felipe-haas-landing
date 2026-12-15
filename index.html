@@ -20,8 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/felipe-haas-advogado-criminalista-900.webp" imagesrcset="assets/img/felipe-haas-advogado-criminalista-900.webp 900w, assets/img/felipe-haas-advogado-criminalista-1400.webp 1400w" imagesizes="(max-width: 760px) 100vw, 62vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="preload" as="image" media="(min-width: 1101px), (min-width: 761px) and (orientation: landscape)" imagesrcset="assets/img/hero-felipe-haas-1600.webp 1600w, assets/img/hero-felipe-haas-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 760px), (max-width: 1100px) and (orientation: portrait)" imagesrcset="assets/img/hero-felipe-haas-retrato-900.webp 900w, assets/img/hero-felipe-haas-retrato-1500.webp 1500w" imagesizes="100vw" fetchpriority="high">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,31 +80,36 @@
     <!-- ================= HERO ================= -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
       <div class="hero__foto">
-        <img src="assets/img/felipe-haas-advogado-criminalista-900.webp"
-             srcset="assets/img/felipe-haas-advogado-criminalista-900.webp 900w, assets/img/felipe-haas-advogado-criminalista-1400.webp 1400w"
-             sizes="(max-width: 760px) 100vw, 62vw" width="1400" height="1750"
-             alt="Felipe Raúl Haas, advogado criminalista, de terno escuro, com metade do rosto iluminada" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 760px), (max-width: 1100px) and (orientation: portrait)" srcset="assets/img/hero-felipe-haas-retrato-900.webp 900w, assets/img/hero-felipe-haas-retrato-1500.webp 1500w" sizes="100vw">
+          <img src="assets/img/hero-felipe-haas-1600.webp"
+               srcset="assets/img/hero-felipe-haas-1600.webp 1600w, assets/img/hero-felipe-haas-2560.webp 2560w"
+               sizes="100vw" width="2560" height="1429"
+               alt="Felipe Raúl Haas, advogado criminalista, de terno escuro, com metade do rosto iluminada e o resto na sombra" fetchpriority="high">
+        </picture>
       </div>
-      <div class="hero__feixe" aria-hidden="true"></div>
+      <div class="hero__sombra" aria-hidden="true"></div>
+      <div class="hero__nevoa" aria-hidden="true"></div>
+      <div class="hero__luz" aria-hidden="true"></div>
 
       <div class="hero__conteudo wrap">
         <div class="hero__texto">
-          <h1 id="hero-titulo">Seu familiar foi preso. Ele precisa de uma defesa atuante, agora.</h1>
-          <p class="hero__sub">Prisão em flagrante, prisão preventiva e Tribunal do Júri. Escritórios em Porto Alegre e Santa Cruz do Sul, com defesas em outros estados e em Brasília. Você fala direto com o advogado, com sigilo.</p>
-          <div class="hero__acoes">
+          <h1 id="hero-titulo"><span class="linha"><span>Seu familiar foi preso.</span></span> <span class="linha"><span>Ele precisa de uma defesa atuante, agora.</span></span></h1>
+          <p class="hero__sub hero__entra" style="--d:0">Prisão em flagrante, prisão preventiva e Tribunal do Júri. Escritórios em Porto Alegre e Santa Cruz do Sul, com defesas em outros estados e em Brasília. Você fala direto com o advogado, com sigilo.</p>
+          <div class="hero__acoes hero__entra" style="--d:1">
             <a class="btn btn--luz" href="https://wa.me/5551981079736?text=Ol%C3%A1%2C%20Dr.%20Felipe.%20Um%20familiar%20foi%20preso%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener">
               <svg aria-hidden="true"><use href="#i-whats"/></svg> Falar com o Felipe no WhatsApp
             </a>
             <a class="link-sublinhado" href="#ficha">Prefere escrever? Preencha a ficha reservada</a>
           </div>
-          <div class="hero__assinatura">
+          <div class="hero__assinatura hero__entra" style="--d:2">
             <img src="assets/brand/simbolo.svg" alt="" width="424" height="443">
             <p><strong>Felipe Raúl Haas</strong>Advogado criminalista, OAB/RS 107.991</p>
           </div>
         </div>
       </div>
 
-      <div class="hero__imprensa">
+      <div class="hero__imprensa hero__entra" style="--d:3">
         <div class="wrap">
           <p>Felipe na imprensa</p>
           <ul class="veiculos"><li><a class="veiculo" href="#midia"><img class="logo-veiculo lv-veja" src="assets/midia/veja.svg" alt="VEJA" loading="lazy"></a></li><li><a class="veiculo" href="#midia"><img class="logo-veiculo lv-globo" src="assets/midia/o-globo.svg" alt="O Globo" loading="lazy"></a></li><li><a class="veiculo" href="#midia"><img class="logo-veiculo lv-g1" src="assets/midia/g1.png" alt="g1" loading="lazy"></a></li><li><a class="veiculo" href="#midia"><img class="logo-veiculo lv-gzh" src="assets/midia/gzh.png" alt="GZH" loading="lazy"></a></li><li><a class="veiculo" href="#midia"><img class="logo-veiculo lv-cnbc" src="assets/midia/times-brasil-cnbc.svg" alt="Times Brasil CNBC" loading="lazy"></a></li><li><a class="veiculo veiculo--serif" href="#midia">ConJur</a></li></ul>
@@ -115,7 +122,7 @@
       <div class="wrap dor__grid">
         <div>
           <h2 class="sr-only" id="dor-titulo">Você se reconhece nestas frases?</h2>
-          <ul class="vozes">
+          <ul class="vozes" data-revela-grupo>
             <li>“Ele continua preso e o advogado não resolve.”</li>
             <li>“Na audiência, o advogado não perguntou nada.”</li>
             <li>“Ninguém me explica o que está acontecendo.”</li>
@@ -123,7 +130,7 @@
           </ul>
           <p class="vozes__fonte">O que as famílias costumam dizer na primeira conversa com o Felipe.</p>
         </div>
-        <div class="dor__fecho">
+        <div class="dor__fecho" data-revela>
           <h2>Uma segunda opinião pode mudar a leitura do caso.</h2>
           <p>Se a defesa atual não traz respostas, o Felipe revisa o processo, mostra o que ainda pode ser feito e explica com franqueza cada alternativa. A troca de advogado é possível em qualquer fase, e a conversa é sigilosa.</p>
           <a class="btn btn--luz" href="https://wa.me/5551981079736?text=Ol%C3%A1%2C%20Dr.%20Felipe.%20Quero%20uma%20segunda%20opini%C3%A3o%20sobre%20a%20defesa%20de%20um%20familiar." target="_blank" rel="noopener">
@@ -136,43 +143,48 @@
     <!-- ================= EM QUE MOMENTO ATUAMOS ================= -->
     <section class="momentos sec" id="atuacao" aria-labelledby="momentos-titulo">
       <div class="wrap">
-        <div class="intro-sec">
+        <div class="intro-sec" data-revela>
           <h2 id="momentos-titulo">Em que momento atuamos</h2>
           <p>Do primeiro dia da prisão até o recurso. Cada fase do processo tem prazos próprios e oportunidades de defesa que não voltam.</p>
         </div>
-        <ol class="momentos__lista">
+        <ol class="momentos__lista" data-trilha>
           <li class="momento">
-            <div class="momento__marca">Fase 1</div>
+            <span class="momento__no" aria-hidden="true"></span>
+            <p class="momento__fase">Fase 1</p>
             <h3>Prisão em flagrante</h3>
             <p class="momento__quando">Nas primeiras 24 horas</p>
             <p>Acompanhamento da audiência de custódia e pedido de liberdade provisória ou de relaxamento da prisão, quando cabível.</p>
           </li>
           <li class="momento">
-            <div class="momento__marca">Fase 2</div>
+            <span class="momento__no" aria-hidden="true"></span>
+            <p class="momento__fase">Fase 2</p>
             <h3>Prisão preventiva</h3>
             <p class="momento__quando">Quando a prisão se prolonga</p>
             <p>Pedido de revogação, habeas corpus e cobrança da revisão periódica da necessidade da prisão.</p>
           </li>
           <li class="momento">
-            <div class="momento__marca">Fase 3</div>
+            <span class="momento__no" aria-hidden="true"></span>
+            <p class="momento__fase">Fase 3</p>
             <h3>Citação ou intimação</h3>
             <p class="momento__quando">Quando chega o documento da Justiça</p>
             <p>Análise do processo e da resposta à acusação, que tem prazo de 10 dias a partir da citação.</p>
           </li>
           <li class="momento">
-            <div class="momento__marca">Fase 4</div>
+            <span class="momento__no" aria-hidden="true"></span>
+            <p class="momento__fase">Fase 4</p>
             <h3>Tribunal do Júri</h3>
             <p class="momento__quando">Crimes dolosos contra a vida</p>
             <p>Estudo dos autos, escolha das teses, preparação do plenário e sustentação oral diante dos jurados.</p>
           </li>
           <li class="momento">
-            <div class="momento__marca">Fase 5</div>
+            <span class="momento__no" aria-hidden="true"></span>
+            <p class="momento__fase">Fase 5</p>
             <h3>Condenação e recurso</h3>
             <p class="momento__quando">Depois da sentença</p>
             <p>Apelação, que tem prazo de 5 dias, recursos aos tribunais superiores e revisão criminal, conforme o caso.</p>
           </li>
         </ol>
-        <div class="momentos__cta">
+        <div class="momentos__cta" data-revela>
           <p>Não sabe em que fase o caso está? Envie o que você tem em mãos.</p>
           <a class="btn btn--linha" href="#ficha">Preencher a ficha reservada</a>
         </div>
@@ -181,13 +193,16 @@
 
     <!-- ================= AUTORIDADE EM JÚRI ================= -->
     <section class="juri" id="juri" aria-labelledby="juri-titulo">
-      <div class="juri__palco">
-        <img src="assets/img/felipe-haas-tribunal-do-juri-1600.webp"
-             srcset="assets/img/felipe-haas-tribunal-do-juri-900.webp 900w, assets/img/felipe-haas-tribunal-do-juri-1600.webp 1600w"
-             sizes="100vw" width="1600" height="2000" loading="lazy"
-             alt="Felipe Raúl Haas sentado em poltrona de couro, sob luz lateral, em ambiente escuro">
+      <div class="juri__palco" data-holofote>
+        <picture class="juri__foto">
+          <source media="(max-width: 760px), (max-width: 1100px) and (orientation: portrait)" srcset="assets/img/juri-felipe-haas-retrato-1000.webp">
+          <img src="assets/img/juri-felipe-haas-1600.webp"
+               srcset="assets/img/juri-felipe-haas-1600.webp 1600w, assets/img/juri-felipe-haas-2560.webp 2560w"
+               sizes="100vw" width="2560" height="1429" loading="lazy"
+               alt="Felipe Raúl Haas sentado em poltrona de couro, sob um foco de luz vindo de cima, em ambiente escuro">
+        </picture>
         <div class="wrap">
-          <div class="juri__texto">
+          <div class="juri__texto" data-revela>
             <h2 id="juri-titulo">O Tribunal do Júri é o centro do trabalho do escritório.</h2>
             <p>No Júri, quem decide são sete jurados, pessoas da comunidade. A defesa precisa ser tecnicamente sólida e, ao mesmo tempo, clara para quem não é do Direito. Por isso a preparação do escritório se concentra no plenário, onde o caso é decidido.</p>
             <blockquote class="juri__citacao">
@@ -198,7 +213,7 @@
         </div>
       </div>
       <div class="wrap">
-        <div class="juri__pilares">
+        <div class="juri__pilares" data-revela-grupo>
           <div class="pilar">
             <h3>Estudo dos autos</h3>
             <p>Cada página do processo é lida e cada depoimento é confrontado. A tese nasce dos detalhes.</p>
@@ -220,24 +235,47 @@
     </section>
 
     <!-- ================= NA MÍDIA (destaque) ================= -->
-    <section class="midia sec" id="midia" aria-labelledby="midia-titulo">
-      <div class="wrap">
-        <div class="midia__cabeca">
-          <div>
-            <h2 id="midia-titulo">Felipe na mídia</h2>
-            <p class="midia__frase">Na advocacia criminal desde 2016, com foco no Tribunal do Júri. Casos defendidos pelo Felipe foram notícia em veículos como VEJA, O Globo, g1, GZH e Times Brasil | CNBC, e ele assina artigos sobre o Júri e o processo penal no Migalhas e no Consultor Jurídico.</p>
-            <p class="midia__frase midia__frase--b">No Instagram, mais de 53 mil pessoas acompanham as análises e os bastidores do trabalho dele.</p>
-          </div>
-          <div class="midia__retrato">
-            <img src="assets/img/felipe-haas-na-midia-1000.webp"
-                 srcset="assets/img/felipe-haas-na-midia-640.webp 640w, assets/img/felipe-haas-na-midia-1000.webp 1000w"
-                 sizes="(max-width: 760px) 18rem, 26rem" width="1000" height="1250" loading="lazy"
-                 alt="Felipe Raúl Haas de perfil, com as mãos unidas, em luz lateral">
-          </div>
+    <section class="midia" id="midia" aria-labelledby="midia-titulo">
+      <div class="midia__palco">
+        <picture class="midia__foto">
+          <source media="(max-width: 760px), (max-width: 1100px) and (orientation: portrait)" srcset="assets/img/midia-felipe-haas-retrato-1000.webp">
+          <img src="assets/img/midia-felipe-haas-1600.webp"
+               srcset="assets/img/midia-felipe-haas-1600.webp 1600w, assets/img/midia-felipe-haas-2880.webp 2880w"
+               sizes="100vw" width="2880" height="1222" loading="lazy"
+               alt="Felipe Raúl Haas de perfil, com as mãos unidas, sob um feixe de luz em fundo escuro">
+        </picture>
+        <canvas class="midia__poeira" aria-hidden="true"></canvas>
+        <div class="wrap midia__cabeca">
+          <h2 id="midia-titulo" class="midia__titulo"><span class="linha"><span>Felipe</span></span> <span class="linha"><span>na mídia</span></span></h2>
+          <p class="midia__frase" data-revela>Na advocacia criminal desde 2016, com foco no Tribunal do Júri. Casos defendidos pelo Felipe foram notícia em veículos como VEJA, O Globo, g1, GZH e Times Brasil | CNBC, e ele assina artigos sobre o Júri e o processo penal no Migalhas e no Consultor Jurídico.</p>
         </div>
+      </div>
 
-        <ul class="midia__veiculos" aria-label="Veículos que publicaram matérias com o Felipe"><li><a class="veiculo" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener"><img class="logo-veiculo lv-veja" src="assets/midia/veja.svg" alt="VEJA" loading="lazy"></a></li><li><a class="veiculo" href="https://oglobo.globo.com/rio/noticia/2026/05/19/esquema-de-fraudes-na-venda-de-pacotes-de-turismo-em-eventos-esportivos-suspeito-e-citado-em-41-inqueritos-no-rio-diz-policia.ghtml" target="_blank" rel="noopener"><img class="logo-veiculo lv-globo" src="assets/midia/o-globo.svg" alt="O Globo" loading="lazy"></a></li><li><a class="veiculo" href="https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/07/03/dono-outsider-deixa-prisao-socio-segue-foragido.ghtml" target="_blank" rel="noopener"><img class="logo-veiculo lv-g1" src="assets/midia/g1.png" alt="g1" loading="lazy"></a></li><li><a class="veiculo" href="https://gauchazh.clicrbs.com.br/seguranca/noticia/2026/06/homem-que-matou-tres-pessoas-da-mesma-familia-em-santa-cruz-do-sul-e-denunciado-por-homicidio-triplamente-qualificado-cmq5apagj002h0173kpieeimi.html" target="_blank" rel="noopener"><img class="logo-veiculo lv-gzh" src="assets/midia/gzh.png" alt="GZH" loading="lazy"></a></li><li><a class="veiculo" href="https://timesbrasil.com.br/empresas-e-negocios/empresario-da-outsider-tours-fernando-sampaio-e-alvo-de-nova-prisao-preventiva/" target="_blank" rel="noopener"><img class="logo-veiculo lv-cnbc" src="assets/midia/times-brasil-cnbc.svg" alt="Times Brasil CNBC" loading="lazy"></a></li><li><a class="veiculo veiculo--serif" href="https://conjur.com.br/2026-abr-19/prejuizo-a-isonomia-e-a-ampla-defesa-leva-a-cancelamento-de-juri/" target="_blank" rel="noopener">ConJur</a></li><li><a class="veiculo" href="https://www.migalhas.com.br/autor/felipe-raul-haas" target="_blank" rel="noopener"><img class="logo-veiculo lv-migalhas" src="assets/midia/migalhas.png" alt="Migalhas" loading="lazy"></a></li><li><a class="veiculo veiculo--sans" href="https://www.nsctotal.com.br/seguranca/preso-em-balneario-camboriu-por-estelionato-empresario-com-mais-de-600-processos-e-solto" target="_blank" rel="noopener">nsc total</a></li><li><a class="veiculo veiculo--caixa" href="https://www.gaz.com.br/policia-civil-indicia-homem-por-triplo-homicidio-em-monte-alverne/" target="_blank" rel="noopener">GAZ</a></li><li><a class="veiculo veiculo--fino" href="https://portalarauto.com.br/04-08-2026/qualquer-juizo-juridico-exige-conhecimento-integral-dos-autos-diz-defesa-de-pm-que-baleou-empresario/" target="_blank" rel="noopener">Portal Arauto</a></li></ul>
+      <div class="wrap">
+        <ul class="midia__numeros" data-revela-grupo>
+          <li><strong>2016</strong><span>Ano em que começou na advocacia criminal</span></li>
+          <li><strong data-conta="17">17</strong><span>Artigos publicados no Migalhas em 2026</span></li>
+          <li><strong data-conta="53" data-sufixo=" mil">53 mil</strong><span>Pessoas acompanham o trabalho no Instagram</span></li>
+          <li><strong data-conta="10">10</strong><span>Veículos de imprensa e jurídicos com matérias e artigos</span></li>
+        </ul>
+      </div>
 
+      <div class="midia__faixa">
+        <p class="sr-only">Veículos que publicaram matérias com o Felipe:</p>
+        <div class="faixa__trilho">
+          <ul class="faixa__lista"><li><a class="veiculo" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener"><img class="logo-veiculo lv-veja" src="assets/midia/veja.svg" alt="VEJA" loading="lazy"></a></li><li><a class="veiculo" href="https://oglobo.globo.com/rio/noticia/2026/05/19/esquema-de-fraudes-na-venda-de-pacotes-de-turismo-em-eventos-esportivos-suspeito-e-citado-em-41-inqueritos-no-rio-diz-policia.ghtml" target="_blank" rel="noopener"><img class="logo-veiculo lv-globo" src="assets/midia/o-globo.svg" alt="O Globo" loading="lazy"></a></li><li><a class="veiculo" href="https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/07/03/dono-outsider-deixa-prisao-socio-segue-foragido.ghtml" target="_blank" rel="noopener"><img class="logo-veiculo lv-g1" src="assets/midia/g1.png" alt="g1" loading="lazy"></a></li><li><a class="veiculo" href="https://gauchazh.clicrbs.com.br/seguranca/noticia/2026/06/homem-que-matou-tres-pessoas-da-mesma-familia-em-santa-cruz-do-sul-e-denunciado-por-homicidio-triplamente-qualificado-cmq5apagj002h0173kpieeimi.html" target="_blank" rel="noopener"><img class="logo-veiculo lv-gzh" src="assets/midia/gzh.png" alt="GZH" loading="lazy"></a></li><li><a class="veiculo" href="https://timesbrasil.com.br/empresas-e-negocios/empresario-da-outsider-tours-fernando-sampaio-e-alvo-de-nova-prisao-preventiva/" target="_blank" rel="noopener"><img class="logo-veiculo lv-cnbc" src="assets/midia/times-brasil-cnbc.svg" alt="Times Brasil CNBC" loading="lazy"></a></li><li><a class="veiculo veiculo--serif" href="https://conjur.com.br/2026-abr-19/prejuizo-a-isonomia-e-a-ampla-defesa-leva-a-cancelamento-de-juri/" target="_blank" rel="noopener">ConJur</a></li><li><a class="veiculo" href="https://www.migalhas.com.br/autor/felipe-raul-haas" target="_blank" rel="noopener"><img class="logo-veiculo lv-migalhas" src="assets/midia/migalhas.png" alt="Migalhas" loading="lazy"></a></li><li><a class="veiculo veiculo--sans" href="https://www.nsctotal.com.br/seguranca/preso-em-balneario-camboriu-por-estelionato-empresario-com-mais-de-600-processos-e-solto" target="_blank" rel="noopener">nsc total</a></li><li><a class="veiculo veiculo--caixa" href="https://www.gaz.com.br/policia-civil-indicia-homem-por-triplo-homicidio-em-monte-alverne/" target="_blank" rel="noopener">GAZ</a></li><li><a class="veiculo veiculo--fino" href="https://portalarauto.com.br/04-08-2026/qualquer-juizo-juridico-exige-conhecimento-integral-dos-autos-diz-defesa-de-pm-que-baleou-empresario/" target="_blank" rel="noopener">Portal Arauto</a></li></ul>
+          <ul class="faixa__lista" aria-hidden="true"><li><a tabindex="-1" class="veiculo" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener"><img class="logo-veiculo lv-veja" src="assets/midia/veja.svg" alt="VEJA" loading="lazy"></a></li><li><a tabindex="-1" class="veiculo" href="https://oglobo.globo.com/rio/noticia/2026/05/19/esquema-de-fraudes-na-venda-de-pacotes-de-turismo-em-eventos-esportivos-suspeito-e-citado-em-41-inqueritos-no-rio-diz-policia.ghtml" target="_blank" rel="noopener"><img class="logo-veiculo lv-globo" src="assets/midia/o-globo.svg" alt="O Globo" loading="lazy"></a></li><li><a tabindex="-1" class="veiculo" href="https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/07/03/dono-outsider-deixa-prisao-socio-segue-foragido.ghtml" target="_blank" rel="noopener"><img class="logo-veiculo lv-g1" src="assets/midia/g1.png" alt="g1" loading="lazy"></a></li><li><a tabindex="-1" class="veiculo" href="https://gauchazh.clicrbs.com.br/seguranca/noticia/2026/06/homem-que-matou-tres-pessoas-da-mesma-familia-em-santa-cruz-do-sul-e-denunciado-por-homicidio-triplamente-qualificado-cmq5apagj002h0173kpieeimi.html" target="_blank" rel="noopener"><img class="logo-veiculo lv-gzh" src="assets/midia/gzh.png" alt="GZH" loading="lazy"></a></li><li><a tabindex="-1" class="veiculo" href="https://timesbrasil.com.br/empresas-e-negocios/empresario-da-outsider-tours-fernando-sampaio-e-alvo-de-nova-prisao-preventiva/" target="_blank" rel="noopener"><img class="logo-veiculo lv-cnbc" src="assets/midia/times-brasil-cnbc.svg" alt="Times Brasil CNBC" loading="lazy"></a></li><li><a tabindex="-1" class="veiculo veiculo--serif" href="https://conjur.com.br/2026-abr-19/prejuizo-a-isonomia-e-a-ampla-defesa-leva-a-cancelamento-de-juri/" target="_blank" rel="noopener">ConJur</a></li><li><a tabindex="-1" class="veiculo" href="https://www.migalhas.com.br/autor/felipe-raul-haas" target="_blank" rel="noopener"><img class="logo-veiculo lv-migalhas" src="assets/midia/migalhas.png" alt="Migalhas" loading="lazy"></a></li><li><a tabindex="-1" class="veiculo veiculo--sans" href="https://www.nsctotal.com.br/seguranca/preso-em-balneario-camboriu-por-estelionato-empresario-com-mais-de-600-processos-e-solto" target="_blank" rel="noopener">nsc total</a></li><li><a tabindex="-1" class="veiculo veiculo--caixa" href="https://www.gaz.com.br/policia-civil-indicia-homem-por-triplo-homicidio-em-monte-alverne/" target="_blank" rel="noopener">GAZ</a></li><li><a tabindex="-1" class="veiculo veiculo--fino" href="https://portalarauto.com.br/04-08-2026/qualquer-juizo-juridico-exige-conhecimento-integral-dos-autos-diz-defesa-de-pm-que-baleou-empresario/" target="_blank" rel="noopener">Portal Arauto</a></li></ul>
+        </div>
+      </div>
+
+      <div class="wrap midia__recortes-cabeca">
+        <h3 data-revela>Matérias e artigos</h3>
+        <div class="carrossel__controles">
+          <button type="button" class="carrossel__btn" data-carrossel="-1" aria-label="Matéria anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="carrossel__btn" data-carrossel="1" aria-label="Próxima matéria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="carrossel" tabindex="0" aria-label="Matérias e artigos. Role para o lado para ver mais.">
         <ul class="recortes">
           <li>
             <a class="recorte" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener">
@@ -312,8 +350,10 @@
             </a>
           </li>
         </ul>
+      </div>
+      <div class="wrap">
+        <div class="carrossel__progresso" aria-hidden="true"><i></i></div>
         <p class="midia__mais"><a class="link-sublinhado" href="https://www.migalhas.com.br/autor/felipe-raul-haas" target="_blank" rel="noopener">Ver todos os artigos do Felipe no Migalhas</a></p>
-
         <p class="midia__nota">As matérias pertencem aos respectivos veículos. Os links levam aos sites originais.</p>
       </div>
     </section>
@@ -321,19 +361,23 @@
     <!-- ================= SOBRE ================= -->
     <section class="sobre sec sec--azul" id="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap sobre__grid">
-        <div class="sobre__foto">
-          <img src="assets/img/felipe-haas-sobre-1200.webp"
-               srcset="assets/img/felipe-haas-sobre-760.webp 760w, assets/img/felipe-haas-sobre-1200.webp 1200w"
-               sizes="(max-width: 760px) 100vw, 40vw" width="1200" height="1800" loading="lazy"
-               alt="Felipe Raúl Haas ajustando o punho da camisa, olhando para a câmera">
+        <div class="sobre__foto" data-revela="foto">
+          <div class="sobre__moldura">
+            <img src="assets/img/sobre-felipe-haas-1300.webp"
+                 srcset="assets/img/sobre-felipe-haas-800.webp 800w, assets/img/sobre-felipe-haas-1300.webp 1300w"
+                 sizes="(max-width: 760px) 100vw, 40vw" width="1300" height="1938" loading="lazy"
+                 alt="Felipe Raúl Haas ajustando o punho do paletó, olhando para a câmera, em fundo azul-escuro">
+          </div>
           <p class="sobre__oab">OAB/RS 107.991</p>
         </div>
         <div>
+          <div data-revela>
           <h2 id="sobre-titulo">Felipe Raúl Haas</h2>
           <p class="sobre__cargo">Advogado criminalista, Tribunal do Júri e defesa criminal</p>
           <p>Formado em Direito pela Universidade de Santa Cruz do Sul em 2016, o Felipe construiu a carreira na advocacia criminal com foco no Tribunal do Júri. Fundou a HAAS Advocacia Criminal, com escritórios em Santa Cruz do Sul e Porto Alegre, e conduz defesas em outros estados quando o caso exige.</p>
           <p>Cada defesa é construída do zero: leitura integral dos autos, estratégia sob medida e presença no plenário. A família fala diretamente com ele, do primeiro contato ao fim do processo.</p>
-          <ul class="trajetoria">
+          </div>
+          <ul class="trajetoria" data-revela-grupo>
             <li><strong>Formação</strong><span>Direito, Universidade de Santa Cruz do Sul (2016)</span></li>
             <li><strong>Pós-graduação</strong><span>Ciências Penais, Universidade Cândido Mendes. Direito Penal e Criminologia, PUC/RS</span></li>
             <li><strong>Docência</strong><span>Professor da pós-graduação do CEISC</span></li>
@@ -349,16 +393,16 @@
     <!-- ================= DEPOIMENTOS ================= -->
     <section class="depo sec" aria-labelledby="depo-titulo">
       <div class="wrap">
-        <div class="intro-sec">
+        <div class="intro-sec" data-revela>
           <h2 id="depo-titulo">O que dizem os clientes</h2>
           <p>Trechos de avaliações deixadas por clientes do escritório.</p>
         </div>
         <div class="depo__grid">
-          <figure class="depo__item depo__item--grande">
+          <figure class="depo__item depo__item--grande" data-revela>
             <blockquote><p>“Atendimento impecável. Além de muito competente, é um advogado humano, acessível e transparente. Tirou todas as minhas dúvidas e conduziu tudo com muita responsabilidade e profissionalismo.”</p></blockquote>
             <figcaption>Maria Antônia</figcaption>
           </figure>
-          <div class="depo__coluna">
+          <div class="depo__coluna" data-revela-grupo>
             <figure class="depo__item">
               <blockquote><p>“Muito atencioso, claro nas explicações e extremamente comprometido com o caso. Passa segurança do início ao fim.”</p></blockquote>
               <figcaption>Alberto F. B.</figcaption>
@@ -379,11 +423,11 @@
     <!-- ================= COMO FUNCIONA ================= -->
     <section class="atendimento sec sec--azul" aria-labelledby="atendimento-titulo">
       <div class="wrap">
-        <div class="intro-sec">
+        <div class="intro-sec" data-revela>
           <h2 id="atendimento-titulo">Como funciona o atendimento</h2>
           <p>Rápido no primeiro contato e reservado do início ao fim.</p>
         </div>
-        <ol class="passos">
+        <ol class="passos" data-revela-grupo>
           <li class="passo">
             <h3>Você chama</h3>
             <p>Pelo WhatsApp ou pela ficha reservada. Conte o essencial: quem foi preso, onde e o que aconteceu.</p>
@@ -401,7 +445,7 @@
             <p>Com a contratação, a defesa passa a atuar: pedidos, audiências e acompanhamento próximo da família.</p>
           </li>
         </ol>
-        <div class="garantias">
+        <div class="garantias" data-revela-grupo>
           <div class="garantia">
             <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="17" width="24" height="17" rx="1.5"/><path d="M13 17v-5a7 7 0 0 1 14 0v5"/><path d="M20 23.5v4.5"/></svg>
             <div>
@@ -423,7 +467,7 @@
     <!-- ================= FICHA RESERVADA (formulário) ================= -->
     <section class="ficha sec" id="ficha" aria-labelledby="ficha-titulo">
       <div class="wrap ficha__grid">
-        <div class="ficha__lado">
+        <div class="ficha__lado" data-revela>
           <h2 id="ficha-titulo">Ficha reservada</h2>
           <p>Quatro perguntas rápidas. A cada resposta, o símbolo da HAAS se acende. No fim, você segue para o WhatsApp com tudo já escrito.</p>
           <div class="selo">
@@ -460,7 +504,7 @@
           </div>
         </div>
 
-        <form class="form" id="form-ficha" novalidate>
+        <form class="form" id="form-ficha" novalidate data-revela>
           <div class="form__barra">
             <span data-contador aria-live="polite">Etapa 1 de 4</span>
             <span class="form__trilho" aria-hidden="true"><i></i></span>
@@ -556,11 +600,11 @@
     <!-- ================= PERGUNTAS FREQUENTES ================= -->
     <section class="faq sec sec--azul" id="duvidas" aria-labelledby="faq-titulo">
       <div class="wrap faq__grid">
-        <div>
+        <div data-revela>
           <h2 id="faq-titulo">Perguntas frequentes</h2>
-          <p style="margin-top:1.4rem;color:var(--nevoa)">Respostas gerais. Cada caso tem particularidades que só a análise do processo revela.</p>
+          <p class="faq__intro">Respostas gerais. Cada caso tem particularidades que só a análise do processo revela.</p>
         </div>
-        <div class="faq__lista">
+        <div class="faq__lista" data-revela-grupo>
           <details class="faq__item">
             <summary>Posso trocar de advogado no meio do processo?</summary>
             <div class="faq__resposta">
@@ -596,13 +640,16 @@
     </section>
 
     <!-- ================= CTA FINAL ================= -->
-    <section class="final sec" aria-labelledby="final-titulo">
-      <img src="assets/img/felipe-haas-perfil-1200.webp"
-           srcset="assets/img/felipe-haas-perfil-760.webp 760w, assets/img/felipe-haas-perfil-1200.webp 1200w"
-           sizes="(max-width: 760px) 100vw, 58vw" width="1200" height="1500" loading="lazy"
-           alt="Perfil de Felipe Raúl Haas recortado pela luz, em fundo escuro">
+    <section class="final" aria-labelledby="final-titulo" data-holofote>
+      <picture class="final__foto">
+        <source media="(max-width: 760px), (max-width: 1100px) and (orientation: portrait)" srcset="assets/img/final-felipe-haas-retrato-1000.webp">
+        <img src="assets/img/final-felipe-haas-1600.webp"
+             srcset="assets/img/final-felipe-haas-1600.webp 1600w, assets/img/final-felipe-haas-2560.webp 2560w"
+             sizes="100vw" width="2560" height="1429" loading="lazy"
+             alt="Perfil de Felipe Raúl Haas recortado pela luz, em fundo escuro">
+      </picture>
       <div class="wrap">
-        <div class="final__texto">
+        <div class="final__texto" data-revela>
           <h2 id="final-titulo">Quando o momento é decisivo, a defesa não recua.</h2>
           <p>Se alguém da sua família foi preso, fale agora com o Felipe. A primeira conversa é reservada.</p>
           <div class="final__acoes">
@@ -651,6 +698,6 @@
     <svg aria-hidden="true"><use href="#i-whats"/></svg> Falar com o Felipe agora
   </a>
 
-  <script src="assets/js/main.js?v=3" defer></script>
+  <script src="assets/js/main.js?v=20" defer></script>
 </body>
 </html>
