@@ -366,7 +366,13 @@ section { position: relative; }
 .recorte:hover { transform: translateY(-8px); box-shadow: 0 50px 80px -34px rgba(0, 0, 0, .95), 0 2px 0 rgba(255, 255, 255, .25) inset; }
 .recorte__veiculo { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding-bottom: .9rem; margin-bottom: 1.1rem; border-bottom: 2px solid #1a1d24; font-family: var(--f-titulo); font-size: .95rem; font-weight: 600; }
 .recorte__veiculo time { font-weight: 400; color: #4a4f5c; }
-.recorte__titulo { font-family: var(--f-texto); font-weight: 700; font-size: 1.55rem; line-height: 1.16; letter-spacing: -.01em; margin: 0 0 .9rem; color: #12151c; }
+/* print real do título, como foi publicado no site do veículo */
+.recorte__print { display: block; margin: 0 0 1.25rem; background: #fff; border: 1px solid rgba(18, 21, 28, .16); box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .55); overflow: hidden; }
+.recorte__barra { display: flex; align-items: center; gap: .32rem; padding: .5rem .75rem; background: #e8e7e2; border-bottom: 1px solid rgba(18, 21, 28, .1); font-family: var(--f-titulo); font-size: .85rem; line-height: 1.2; color: #545a66; white-space: nowrap; overflow: hidden; }
+.recorte__barra i { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #c6c5bf; }
+.recorte__barra i:nth-child(3) { margin-right: .5rem; }
+.recorte__print img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
+.recorte:hover .recorte__print img { transform: scale(1.03); }
 .recorte__papel { font-size: 1.08rem; line-height: 1.45; color: #3b404c; margin: 0 0 1.4rem; }
 .recorte__ler { margin-top: auto; font-family: var(--f-titulo); font-size: .95rem; font-weight: 500; color: #12151c; text-decoration: underline; text-underline-offset: .3em; }
 .carrossel__progresso { position: relative; height: 1px; background: var(--aco); }
@@ -782,6 +788,7 @@ section { position: relative; }
   .recorte { text-align: center; min-height: 23rem; }
   .recorte__veiculo { flex-direction: column; align-items: center; gap: .2rem; font-size: 1.125rem; }
   .recorte__papel { font-size: 1.1875rem; }
+  .recorte__barra { font-size: 1.125rem; justify-content: center; }
   .recorte__ler { font-size: 1.125rem; }
 
   .sobre__foto { margin: 2.6rem auto 0; max-width: 21rem; }
