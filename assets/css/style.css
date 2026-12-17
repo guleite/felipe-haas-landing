@@ -860,3 +860,202 @@ section { position: relative; }
   .midia__faixa::before, .midia__faixa::after { display: none; }
   .hero__nevoa { opacity: 1; }
 }
+
+/* =========================================================
+   Escala e respiro (dez/2026)
+   Pedido: textos e elementos menores, mais espaço entre eles,
+   conteúdo menos espremido no centro. Mesma escala nas três
+   páginas do Felipe.
+   Computador: texto 18px, títulos até ~53px, seções mais altas
+   e mais espaço entre colunas.
+   Celular: texto nunca abaixo de 18px; títulos menores e mais
+   espaço entre os blocos.
+   Para voltar ao tamanho anterior, basta apagar este bloco.
+   ========================================================= */
+@media (min-width: 761px) {
+  :root {
+    --fs-body: 1.125rem;                    /* 18px (era 20) */
+    --fs-small: .9375rem;                   /* 15px (era 16) */
+    --fs-lead: 1.25rem;                     /* 20px (era 23) */
+    --fs-h3: 1.1875rem;                     /* 19px (era 22) */
+    --fs-h2: clamp(1.85rem, 2.7vw, 2.6rem); /* até 42px (era 54) */
+    --fs-h1: clamp(2.3rem, 3.4vw, 3.3rem);  /* até 53px (era 70) */
+    --max: 1360px;
+  }
+  .sec { padding: clamp(6rem, 12vw, 11rem) 0; }
+  .intro-sec { max-width: 44rem; margin-bottom: clamp(3.5rem, 6.5vw, 5.5rem); }
+  .intro-sec h2 + p { margin-top: 1.5rem; }
+
+  /* botões e topo */
+  .btn { font-size: .9375rem; gap: .6rem; padding: .85rem 1.35rem; min-height: 3.05rem; }
+  .topo .wrap { height: 4.5rem; }
+  .topo__marca img { height: 1.2rem; }
+  .topo__marca span { font-size: .8125rem; }
+  .topo nav ul { gap: 2.2rem; }
+  .topo nav a { font-size: .875rem; }
+  .topo .btn { font-size: .875rem; padding: .55rem 1rem; min-height: 2.5rem; }
+
+  /* hero */
+  .hero__texto { max-width: 40rem; }
+  .hero__sub { margin: 2rem 0 2.8rem; max-width: 33rem; }
+  .hero__acoes { gap: 1.2rem 2.2rem; }
+  .hero__assinatura { margin-top: 3.6rem; padding-top: 1.8rem; max-width: 28rem; }
+  .hero__assinatura img { width: 2rem; }
+  .hero__imprensa .wrap { min-height: 6rem; gap: 2.8rem; }
+  .veiculos { gap: 1.2rem 3rem; }
+  .lv-veja { height: 1.25rem; }
+  .lv-globo { height: .9rem; }
+  .lv-g1 { height: 1.7rem; }
+  .lv-gzh { height: 1rem; }
+  .lv-cnbc { height: 1.15rem; }
+  .lv-migalhas { height: 1.35rem; }
+
+  /* identificação com a dor */
+  .dor__grid { gap: clamp(3rem, 8vw, 8rem); }
+  .vozes li { font-size: clamp(1.5rem, 2.3vw, 2.1rem); padding: 1.1rem 0; }
+  .dor__fecho h2 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
+  .dor__fecho p { margin: 1.4rem 0 2.2rem; }
+
+  /* fases do processo */
+  .momento { padding: 3.2rem 2.4rem 0 0; }
+  .momento__fase { margin-bottom: 1.1rem; }
+  .momento h3 { margin-bottom: .6rem; }
+  .momento__quando { margin-bottom: 1.2rem; }
+  .momento p { font-size: 1.0625rem; line-height: 1.6; }
+  .momentos__cta { margin-top: clamp(4rem, 8vw, 6rem); }
+  .momentos__cta p { font-size: 1.0625rem; }
+
+  /* júri */
+  .juri { padding-bottom: clamp(5rem, 10vw, 9rem); }
+  .juri__texto { max-width: 32rem; }
+  .juri__texto h2 { margin-bottom: 2rem; }
+  .juri__citacao { margin-top: 2.8rem; font-size: clamp(1.25rem, 1.7vw, 1.55rem); }
+  .pilar { padding: 3rem 2.4rem 3rem 0; }
+  .pilar + .pilar { padding-left: 2.4rem; }
+  .pilar h3 { margin-bottom: .9rem; }
+  .pilar p { font-size: 1.0625rem; line-height: 1.6; }
+
+  /* na mídia */
+  .midia { padding-bottom: clamp(6rem, 12vw, 10rem); }
+  .midia__titulo { font-size: clamp(3.2rem, 7.6vw, 7.6rem); margin-bottom: 2.8rem; }
+  .midia__frase { max-width: 34rem; }
+  .midia__numeros { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+  .midia__numeros li { padding: 0 2.4rem; }
+  .midia__numeros strong { font-size: clamp(2.3rem, 3.6vw, 3.4rem); margin-bottom: 1.1rem; }
+  .midia__faixa { padding: clamp(3rem, 6vw, 4.4rem) 0; }
+  .faixa__lista .lv-veja { height: 1.9rem; }
+  .faixa__lista .lv-globo { height: 1.35rem; }
+  .faixa__lista .lv-g1 { height: 2.45rem; }
+  .faixa__lista .lv-gzh { height: 1.5rem; }
+  .faixa__lista .lv-cnbc { height: 1.7rem; }
+  .faixa__lista .lv-migalhas { height: 1.95rem; }
+  .faixa__lista .veiculo--serif { font-size: 1.7rem; }
+  .faixa__lista .veiculo--sans { font-size: 1.55rem; }
+  .faixa__lista .veiculo--caixa { font-size: 1.3rem; }
+  .faixa__lista .veiculo--fino { font-size: 1.6rem; }
+  .midia__recortes-cabeca { padding-top: clamp(4.5rem, 9vw, 7rem); margin-bottom: 2rem; }
+  .midia__recortes-cabeca h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+  .carrossel__btn { width: 3rem; height: 3rem; }
+  .recortes { gap: clamp(1.6rem, 3vw, 2.8rem); }
+  .recortes li { width: clamp(16rem, 21vw, 20rem); }
+  .recorte { min-height: 22rem; padding: 1.7rem 1.6rem 1.5rem; }
+  .recorte__veiculo { font-size: .875rem; }
+  .recorte__barra { font-size: .78rem; }
+  .recorte__papel { font-size: 1rem; }
+  .recorte__ler { font-size: .875rem; }
+  .midia__mais { margin-top: 3rem; }
+  .midia__nota { font-size: 1rem; }
+
+  /* sobre */
+  .sobre__grid { grid-template-columns: .85fr 1.15fr; gap: clamp(3.5rem, 9vw, 9rem); }
+  .sobre__cargo { font-size: .9375rem; margin-bottom: 2.2rem; }
+  .trajetoria li { grid-template-columns: 10rem 1fr; gap: 2rem; padding: 1.15rem 0; }
+  .trajetoria span { font-size: 1.0625rem; }
+
+  /* depoimentos */
+  .depo__grid { gap: clamp(3rem, 7vw, 7rem); }
+  .depo__item blockquote p { font-size: 1.125rem; }
+  .depo__item--grande blockquote p { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
+  .depo__item--grande figcaption { font-size: .9375rem; }
+  .depo__coluna .depo__item { padding: 1.8rem 0; }
+
+  /* atendimento */
+  .passos { gap: clamp(1.4rem, 2.6vw, 2.2rem); }
+  .passo { padding: 2.2rem 1.8rem 2.4rem; }
+  .passo::before { font-size: 2.4rem; margin-bottom: 1.5rem; }
+  .passo p { font-size: 1.0625rem; line-height: 1.6; }
+  .garantias { gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); }
+  .garantia svg { width: 2.2rem; height: 2.2rem; }
+  .garantia p { font-size: 1.0625rem; }
+
+  /* ficha reservada */
+  .ficha__grid { gap: clamp(3rem, 8vw, 8rem); }
+  .selo { width: min(100%, 14rem); }
+  .dossie dt { font-size: .8125rem; }
+  .dossie dd { font-size: 1rem; }
+  .form { padding: clamp(2rem, 4vw, 3.5rem); min-height: 32rem; }
+  .form__barra { margin-bottom: 2.4rem; }
+  .etapa legend { font-size: clamp(1.45rem, 2.1vw, 1.9rem); margin-bottom: .9rem; }
+  .etapa__ajuda { font-size: 1.0625rem; margin-bottom: 2rem; }
+  .etapa__sub { font-size: 1rem; }
+  .opcoes { gap: .9rem; }
+  .opcao > span { font-size: .9375rem; padding: 1rem 1.2rem; }
+  .opcao small { font-size: .9375rem; }
+  .campo label { font-size: .9375rem; }
+  .campo input, .campo textarea { font-size: 1.0625rem; padding: .9rem 1rem; }
+  .campo__erro { font-size: .875rem; }
+  .sigilo-nota { font-size: .9375rem; }
+  .form__voltar { font-size: .9375rem; }
+  .form__fim h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
+  .fim__check { width: 3.8rem; height: 3.8rem; }
+
+  /* dúvidas */
+  .faq__grid { gap: clamp(3rem, 8vw, 8rem); }
+  .faq__item summary { font-size: 1.0625rem; padding: 1.7rem 0; }
+  .faq__resposta p { font-size: 1.0625rem; }
+
+  /* chamada final */
+  .final__texto { max-width: 34rem; }
+  .final h2 { font-size: clamp(2.2rem, 3.6vw, 3.5rem); margin-bottom: 1.8rem; }
+  .final p { margin-bottom: 2.6rem; }
+
+  /* rodapé */
+  .rodape { font-size: 1rem; padding: clamp(5rem, 9vw, 7rem) 0 3rem; }
+  .rodape__grid { gap: 3.5rem; }
+  .rodape__marca img { width: 9.5rem; }
+  .rodape__marca p { font-size: 1rem; }
+  .rodape h3 { font-size: .875rem; }
+  .rodape__legal { margin-top: 4rem; font-size: .8125rem; }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --fs-body: 1.125rem;                   /* 18px, o mínimo (era 19) */
+    --fs-lead: 1.1875rem;                  /* 19px (era 21) */
+    --fs-h3: 1.1875rem;                    /* 19px (era 22) */
+    --fs-h2: clamp(1.7rem, 7.2vw, 2.1rem); /* até 34px (era 40) */
+    --fs-h1: clamp(2rem, 8.6vw, 2.5rem);   /* até 40px (era 48) */
+  }
+  .sec { padding: 6rem 0; }
+  .intro-sec { margin-bottom: 3rem; }
+  .btn { padding: .9rem 1.4rem; min-height: 3.25rem; }
+  .hero__sub { margin: 1.6rem auto 2.4rem; }
+
+  .vozes li, .vozes li:nth-child(n) { font-size: 1.5rem; padding: 1rem 0; }
+  .dor__fecho h2 { font-size: 1.7rem; }
+  .momento { padding: 2.8rem 0; }
+  .juri__citacao { font-size: 1.3rem; }
+  .midia__titulo { font-size: clamp(2.8rem, 14vw, 4rem); }
+  .midia__numeros strong { font-size: 2.4rem; }
+  .midia__recortes-cabeca h3 { font-size: 1.6rem; }
+  .depo__item--grande blockquote p { font-size: 1.4rem; }
+  .passo::before { font-size: 2.6rem; }
+  .etapa legend { font-size: 1.5rem; }
+  .form__fim h3 { font-size: 1.6rem; }
+  .final h2 { font-size: 2.1rem; }
+
+  /* textos de apoio: 18px, o mínimo do celular (era 19) */
+  .momento p, .pilar p, .passo p, .garantia p, .trajetoria span, .recorte__papel,
+  .depo__item blockquote p, .faq__item summary, .faq__resposta p, .etapa__ajuda,
+  .campo input, .campo textarea { font-size: 1.125rem; }
+}
