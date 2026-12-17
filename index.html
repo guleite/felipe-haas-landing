@@ -23,7 +23,7 @@
   <link rel="preload" as="image" media="(min-width: 1101px), (min-width: 761px) and (orientation: landscape)" imagesrcset="assets/img/hero-felipe-haas-1600.webp 1600w, assets/img/hero-felipe-haas-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="image" media="(max-width: 760px), (max-width: 1100px) and (orientation: portrait)" imagesrcset="assets/img/hero-felipe-haas-retrato-900.webp 900w, assets/img/hero-felipe-haas-retrato-1500.webp 1500w" imagesizes="100vw" fetchpriority="high">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=24">
+  <link rel="stylesheet" href="assets/css/style.css?v=25">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -122,7 +122,7 @@
       <div class="wrap dor__grid">
         <div>
           <h2 class="sr-only" id="dor-titulo">Você se reconhece nestas frases?</h2>
-          <ul class="vozes" data-revela-grupo>
+          <ul class="vozes" data-vozes>
             <li>“Ele continua preso e o advogado não resolve.”</li>
             <li>“Na audiência, o advogado não perguntou nada.”</li>
             <li>“Ninguém me explica o que está acontecendo.”</li>
@@ -141,52 +141,68 @@
     </section>
 
     <!-- ================= EM QUE MOMENTO ATUAMOS ================= -->
-    <section class="momentos sec" id="atuacao" aria-labelledby="momentos-titulo">
-      <div class="wrap">
-        <div class="intro-sec" data-revela>
-          <h2 id="momentos-titulo">Em que momento atuamos</h2>
-          <p>Do primeiro dia da prisão até o recurso. Cada fase do processo tem prazos próprios e oportunidades de defesa que não voltam.</p>
+    <section class="momentos sec" id="atuacao" aria-labelledby="momentos-titulo" data-horizontal>
+      <div class="momentos__palco">
+        <div class="wrap">
+          <div class="intro-sec" data-revela>
+            <h2 id="momentos-titulo">Em que momento atuamos</h2>
+            <p>Do primeiro dia da prisão até o recurso. Cada fase do processo tem prazos próprios e oportunidades de defesa que não voltam.</p>
+          </div>
         </div>
-        <ol class="momentos__lista" data-trilha>
-          <li class="momento">
-            <span class="momento__no" aria-hidden="true"></span>
-            <p class="momento__fase">Fase 1</p>
-            <h3>Prisão em flagrante</h3>
-            <p class="momento__quando">Nas primeiras 24 horas</p>
-            <p>Acompanhamento da audiência de custódia e pedido de liberdade provisória ou de relaxamento da prisão, quando cabível.</p>
-          </li>
-          <li class="momento">
-            <span class="momento__no" aria-hidden="true"></span>
-            <p class="momento__fase">Fase 2</p>
-            <h3>Prisão preventiva</h3>
-            <p class="momento__quando">Quando a prisão se prolonga</p>
-            <p>Pedido de revogação, habeas corpus e cobrança da revisão periódica da necessidade da prisão.</p>
-          </li>
-          <li class="momento">
-            <span class="momento__no" aria-hidden="true"></span>
-            <p class="momento__fase">Fase 3</p>
-            <h3>Citação ou intimação</h3>
-            <p class="momento__quando">Quando chega o documento da Justiça</p>
-            <p>Análise do processo e da resposta à acusação, que tem prazo de 10 dias a partir da citação.</p>
-          </li>
-          <li class="momento">
-            <span class="momento__no" aria-hidden="true"></span>
-            <p class="momento__fase">Fase 4</p>
-            <h3>Tribunal do Júri</h3>
-            <p class="momento__quando">Crimes dolosos contra a vida</p>
-            <p>Estudo dos autos, escolha das teses, preparação do plenário e sustentação oral diante dos jurados.</p>
-          </li>
-          <li class="momento">
-            <span class="momento__no" aria-hidden="true"></span>
-            <p class="momento__fase">Fase 5</p>
-            <h3>Condenação e recurso</h3>
-            <p class="momento__quando">Depois da sentença</p>
-            <p>Apelação, que tem prazo de 5 dias, recursos aos tribunais superiores e revisão criminal, conforme o caso.</p>
-          </li>
-        </ol>
-        <div class="momentos__cta" data-revela>
-          <p>Não sabe em que fase o caso está? Envie o que você tem em mãos.</p>
-          <a class="btn btn--linha" href="#ficha">Preencher a ficha reservada</a>
+        <div class="momentos__janela" data-revela>
+          <div class="momentos__trilho">
+            <ol class="momentos__lista">
+              <li class="momento">
+                <span class="momento__no" aria-hidden="true"></span>
+                <div class="momento__cartao">
+                  <p class="momento__fase">Fase 1</p>
+                  <h3>Prisão em flagrante</h3>
+                  <p class="momento__quando">Nas primeiras 24 horas</p>
+                  <p>Acompanhamento da audiência de custódia e pedido de liberdade provisória ou de relaxamento da prisão, quando cabível.</p>
+                </div>
+              </li>
+              <li class="momento">
+                <span class="momento__no" aria-hidden="true"></span>
+                <div class="momento__cartao">
+                  <p class="momento__fase">Fase 2</p>
+                  <h3>Prisão preventiva</h3>
+                  <p class="momento__quando">Quando a prisão se prolonga</p>
+                  <p>Pedido de revogação, habeas corpus e cobrança da revisão periódica da necessidade da prisão.</p>
+                </div>
+              </li>
+              <li class="momento">
+                <span class="momento__no" aria-hidden="true"></span>
+                <div class="momento__cartao">
+                  <p class="momento__fase">Fase 3</p>
+                  <h3>Citação ou intimação</h3>
+                  <p class="momento__quando">Quando chega o documento da Justiça</p>
+                  <p>Análise do processo e da resposta à acusação, que tem prazo de 10 dias a partir da citação.</p>
+                </div>
+              </li>
+              <li class="momento">
+                <span class="momento__no" aria-hidden="true"></span>
+                <div class="momento__cartao">
+                  <p class="momento__fase">Fase 4</p>
+                  <h3>Tribunal do Júri</h3>
+                  <p class="momento__quando">Crimes dolosos contra a vida</p>
+                  <p>Estudo dos autos, escolha das teses, preparação do plenário e sustentação oral diante dos jurados.</p>
+                </div>
+              </li>
+              <li class="momento">
+                <span class="momento__no" aria-hidden="true"></span>
+                <div class="momento__cartao">
+                  <p class="momento__fase">Fase 5</p>
+                  <h3>Condenação e recurso</h3>
+                  <p class="momento__quando">Depois da sentença</p>
+                  <p>Apelação, que tem prazo de 5 dias, recursos aos tribunais superiores e revisão criminal, conforme o caso.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="momentos__cta">
+              <p>Não sabe em que fase o caso está? Envie o que você tem em mãos.</p>
+              <a class="btn btn--linha" href="#ficha">Preencher a ficha reservada</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -698,6 +714,6 @@
     <svg aria-hidden="true"><use href="#i-whats"/></svg> Falar com o Felipe agora
   </a>
 
-  <script src="assets/js/main.js?v=20" defer></script>
+  <script src="assets/js/main.js?v=21" defer></script>
 </body>
 </html>

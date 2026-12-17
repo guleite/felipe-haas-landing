@@ -193,55 +193,76 @@ section { position: relative; }
 .vozes li {
   font-family: var(--f-texto); font-style: italic; color: var(--luz);
   font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.18; letter-spacing: -.01em;
-  padding: .9rem 0; border-bottom: 1px solid rgba(154, 163, 181, .18);
+  padding: .9rem 0; position: relative;
 }
-.vozes li { opacity: var(--o, 1); }
-.vozes li:nth-child(2) { --o: .82; padding-left: clamp(0rem, 4vw, 3.5rem); }
-.vozes li:nth-child(3) { --o: .66; padding-left: clamp(0rem, 8vw, 7rem); }
-.vozes li:nth-child(4) { --o: .5; padding-left: clamp(0rem, 4vw, 3.5rem); border-bottom: 0; }
+/* todas as falas na mesma margem, separadas por um fio */
+.vozes li + li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(154, 163, 181, .18); transform-origin: left; }
 .vozes__fonte { margin-top: 1.4rem; font-family: var(--f-titulo); font-size: var(--fs-small); color: var(--nevoa); }
 .dor__fecho { border-left: 1px solid var(--aco); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
 .dor__fecho h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
 .dor__fecho p { margin: 1.3rem 0 2rem; color: var(--marmore); }
 
 
-/* ---------- Momentos (linha do processo) ---------- */
-.momentos__lista {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, 1fr); position: relative;
+/* ---------- Momentos: fases lado a lado ----------
+   Sem JS (ou com movimento reduzido) é uma fileira que rola para o lado.
+   Com JS a seção para na tela e as fases correm enquanto a página desce
+   (classe .is-fixo, posta pelo main.js). */
+.momentos {
+  --pad: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  --fase: clamp(17rem, 22vw, 21rem);
+  --vao: clamp(1.25rem, 2vw, 2rem);
+  --no-x: 2.3rem; /* centro do marcador dentro da fase */
 }
-/* trilho fica acima dos textos, só passa pelos marcadores */
+.momentos__janela { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); }
+.momentos__janela::-webkit-scrollbar { display: none; }
+.momentos__trilho { display: flex; align-items: stretch; gap: var(--vao); width: max-content; padding: 0 var(--pad) .5rem; }
+.momentos__lista { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--vao); position: relative; }
+/* trilho da linha do tempo, do primeiro ao último marcador */
 .momentos__lista::before, .momentos__lista::after {
-  content: ""; position: absolute; left: 0; right: 0; top: .55rem; height: 1px; pointer-events: none;
+  content: ""; position: absolute; top: .55rem; left: var(--no-x); height: 1px; pointer-events: none;
 }
-.momentos__lista::before { background: var(--aco); }
+.momentos__lista::before { width: calc(100% - var(--fase)); background: var(--aco); }
 .momentos__lista::after {
-  background: linear-gradient(90deg, rgba(243, 242, 238, .25), var(--luz) 85%, rgba(243, 242, 238, .2));
+  width: var(--preenche, calc(100% - var(--fase)));
+  background: linear-gradient(90deg, rgba(243, 242, 238, .25), var(--luz));
   box-shadow: 0 0 14px rgba(243, 242, 238, .45);
-  transform-origin: left; transform: scaleX(0); transition: transform 2.6s cubic-bezier(.6, 0, .2, 1) .2s;
 }
-.momentos__lista.is-visivel::after { transform: scaleX(1); }
-.momento { position: relative; padding: 3rem 1.8rem 0 0; }
-.momento::before { /* halo ao passar o mouse */
-  content: ""; position: absolute; inset: -1.6rem .6rem -2rem -1.6rem; pointer-events: none;
-  background: radial-gradient(70% 55% at 12% 0%, rgba(243, 242, 238, .075), transparent 72%);
-  opacity: 0; transition: opacity .5s var(--ease);
-}
-.momento:hover::before { opacity: 1; }
+.momento { flex: none; width: var(--fase); position: relative; display: flex; flex-direction: column; padding-top: 2.4rem; scroll-snap-align: start; }
 .momento__no {
-  position: absolute; top: 0; left: 0; z-index: 1; width: 1.1rem; height: 1.1rem;
-  background: var(--sombra); border: 1px solid var(--nevoa); transform: rotate(45deg);
-  transition: background-color .5s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease), transform .4s var(--ease);
-  transition-delay: calc(.3s + var(--i, 0) * .45s), calc(.3s + var(--i, 0) * .45s), calc(.3s + var(--i, 0) * .45s), 0s;
+  position: absolute; top: 0; left: calc(var(--no-x) - .55rem); z-index: 1; width: 1.1rem; height: 1.1rem;
+  background: var(--luz); border: 1px solid var(--luz); transform: rotate(45deg);
+  box-shadow: 0 0 0 6px rgba(243, 242, 238, .07), 0 0 24px rgba(243, 242, 238, .5);
+  transition: background-color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease);
 }
-.momentos__lista.is-visivel .momento__no { background: var(--luz); border-color: var(--luz); box-shadow: 0 0 0 6px rgba(243, 242, 238, .07), 0 0 24px rgba(243, 242, 238, .5); }
-.momento:hover .momento__no { transform: rotate(45deg) scale(1.3); }
+.momento__cartao {
+  flex: 1; padding: 1.8rem 1.75rem 2rem;
+  border: 1px solid rgba(243, 242, 238, .2);
+  background: linear-gradient(180deg, rgba(33, 40, 57, .6), rgba(26, 32, 45, .2));
+  transition: opacity .5s var(--ease), border-color .5s var(--ease);
+}
 .momento__fase { margin: 0 0 1rem; font-family: var(--f-titulo); font-size: var(--fs-small); color: var(--nevoa); letter-spacing: .01em; }
-.momento h3 { margin-bottom: .55rem; transition: color .3s; }
+.momento h3 { margin-bottom: .55rem; }
 .momento__quando { font-family: var(--f-titulo); font-size: var(--fs-small); color: var(--nevoa); margin-bottom: 1.1rem; line-height: 1.45; }
 .momento p { font-size: 1.12rem; line-height: 1.55; color: var(--marmore); }
-.momentos__cta { margin-top: clamp(3.5rem, 7vw, 5rem); display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-.momentos__cta p { margin: 0; color: var(--nevoa); font-size: 1.15rem; }
+/* último cartão da fileira: o convite para quem não sabe a fase */
+.momentos__cta {
+  flex: none; width: var(--fase); margin-top: 2.4rem; padding: 1.8rem 1.75rem 2rem;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem;
+  border: 1px dashed rgba(243, 242, 238, .28);
+}
+.momentos__cta p { margin: 0; color: var(--marmore); font-size: 1.15rem; line-height: 1.5; }
+
+/* Com JS: a seção para e as fases correm. A fase acende quando a linha chega nela. */
+.js .momentos.is-fixo { padding: 0; }
+.js .momentos.is-fixo .momentos__palco {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; /* clip: o foco do teclado não consegue rolar o palco */
+  display: flex; flex-direction: column; justify-content: center; padding-top: 4.5rem;
+}
+.js .momentos.is-fixo .momentos__janela { overflow: visible; scroll-snap-type: none; }
+.js .momentos.is-fixo .momentos__trilho { transform: translate3d(var(--x, 0px), 0, 0); will-change: transform; }
+.js .momentos.is-fixo .momento:not(.is-aceso) .momento__no { background: var(--sombra); border-color: var(--nevoa); box-shadow: none; }
+.js .momentos.is-fixo .momento:not(.is-aceso) .momento__cartao { opacity: .4; border-color: var(--aco); }
+.js .momentos.is-fixo .intro-sec { margin-bottom: clamp(2rem, 6vh, 4rem); }
 
 /* ---------- Júri ---------- */
 .juri { padding: 0 0 clamp(4rem, 8vw, 7rem); background: var(--sombra); }
@@ -344,12 +365,10 @@ section { position: relative; }
 .carrossel::-webkit-scrollbar { display: none; }
 .carrossel.is-arrastando { cursor: grabbing; scroll-snap-type: none; }
 .carrossel.is-arrastando .recorte { pointer-events: none; }
-.recortes { display: flex; align-items: flex-start; gap: clamp(1.3rem, 2.4vw, 2.2rem); list-style: none; margin: 0; padding: 0 var(--pad); width: max-content; }
-.recortes li { flex: none; width: clamp(17.5rem, 25vw, 23rem); scroll-snap-align: start; transform: rotate(var(--r, 0deg)); transition: transform .6s var(--ease); }
-.recortes li:nth-child(3n+1) { --r: -1.1deg; }
-.recortes li:nth-child(3n+2) { --r: .9deg; margin-top: 2.2rem; }
-.recortes li:nth-child(3n) { --r: -.4deg; margin-top: .9rem; }
-.recortes li:hover { --r: 0deg; }
+/* recortes retos, alinhados no topo e todos da mesma altura */
+.recortes { display: flex; align-items: stretch; gap: clamp(1.3rem, 2.4vw, 2.2rem); list-style: none; margin: 0; padding: 0 var(--pad); width: max-content; }
+.recortes li { flex: none; display: flex; width: clamp(17.5rem, 25vw, 23rem); scroll-snap-align: start; }
+.recortes li > .recorte { width: 100%; }
 .recorte {
   --mx: 30%; --my: 0%;
   position: relative; display: flex; flex-direction: column; min-height: 25rem;
@@ -371,7 +390,8 @@ section { position: relative; }
 .recorte__barra { display: flex; align-items: center; gap: .32rem; padding: .5rem .75rem; background: #e8e7e2; border-bottom: 1px solid rgba(18, 21, 28, .1); font-family: var(--f-titulo); font-size: .85rem; line-height: 1.2; color: #545a66; white-space: nowrap; overflow: hidden; }
 .recorte__barra i { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #c6c5bf; }
 .recorte__barra i:nth-child(3) { margin-right: .5rem; }
-.recorte__print img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
+/* a manchete fica inteira num quadro branco do mesmo tamanho em todos */
+.recorte__print img { display: block; width: 100%; height: auto; aspect-ratio: 760 / 400; object-fit: contain; background: #fff; transition: transform .6s var(--ease); }
 .recorte:hover .recorte__print img { transform: scale(1.03); }
 .recorte__papel { font-size: 1.08rem; line-height: 1.45; color: #3b404c; margin: 0 0 1.4rem; }
 .recorte__ler { margin-top: auto; font-family: var(--f-titulo); font-size: .95rem; font-weight: 500; color: #12151c; text-decoration: underline; text-underline-offset: .3em; }
@@ -624,11 +644,6 @@ section { position: relative; }
 .js [data-revela-grupo] > * { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * .13s); }
 .js [data-revela-grupo].is-visivel > * { opacity: var(--o, 1); transform: none; }
 
-/* Fases: a linha acende e cada fase aparece quando a luz chega */
-.js [data-trilha] .momento > :not(.momento__no) { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(.45s + var(--i, 0) * .45s); }
-.js [data-trilha].is-visivel .momento > :not(.momento__no),
-.js [data-trilha] .momento.is-visivel > :not(.momento__no) { opacity: 1; transform: none; }
-.momento.is-visivel .momento__no { background: var(--luz); border-color: var(--luz); box-shadow: 0 0 0 6px rgba(243, 242, 238, .07), 0 0 24px rgba(243, 242, 238, .5); }
 
 /* Holofote: a foto acende quando entra na tela */
 .js [data-holofote] .juri__foto img, .js [data-holofote] .final__foto img { filter: brightness(.1) saturate(.5); transform: scale(1.06); transition: filter 2.8s cubic-bezier(.3, .45, .2, 1), transform 3.4s var(--ease); }
@@ -683,8 +698,6 @@ section { position: relative; }
 @media (max-width: 1100px) {
   .topo nav { display: none; }
   .hero__acoes { flex-direction: column; align-items: flex-start; }
-  .momentos__lista { grid-template-columns: 1fr 1fr 1fr; row-gap: 3.5rem; }
-  .momentos__lista::before, .momentos__lista::after { display: none; }
   .juri__pilares { grid-template-columns: 1fr 1fr; }
   .pilar:nth-child(3) { padding-left: 0; border-left: 0; }
   .pilar:nth-child(n+3) { border-top: 1px solid var(--aco); }
@@ -750,16 +763,13 @@ section { position: relative; }
   .veiculo--caixa, .veiculo--sans { font-size: 1.125rem; }
 
   .dor__grid, .sobre__grid, .ficha__grid, .faq__grid { grid-template-columns: 1fr; }
-  .vozes li, .vozes li:nth-child(n) { padding-left: 0; font-size: 1.75rem; }
+  .vozes li { font-size: 1.75rem; }
   .dor__fecho { border-left: 0; padding-left: 0; border-top: 1px solid var(--aco); padding-top: 2.5rem; }
 
-  .momentos__lista { grid-template-columns: 1fr; row-gap: 0; }
-  .momento { padding: 2.4rem 0; border-bottom: 1px solid var(--aco); }
-  .momento:first-child { border-top: 1px solid var(--aco); }
-  .momento::before { display: none; }
-  .momento__no { position: relative; display: block; margin: 0 auto 1.3rem; }
+  .momentos { --fase: min(78vw, 21rem); --no-x: calc(var(--fase) / 2); }
+  .momento__cartao { text-align: center; }
   .momento p { font-size: 1.1875rem; }
-  .momentos__cta { flex-direction: column; justify-content: center; }
+  .momentos__cta { align-items: center; text-align: center; }
 
   .juri__texto { margin: -7rem auto 0; }
   .juri__citacao { border-left: 0; padding-left: 0; }
@@ -784,7 +794,6 @@ section { position: relative; }
   .faixa__lista .veiculo--caixa { font-size: 1.35rem; }
   .midia__recortes-cabeca { flex-direction: column; align-items: center; }
   .recortes li { width: 80vw; }
-  .recortes li:nth-child(n) { margin-top: 0; }
   .recorte { text-align: center; min-height: 23rem; }
   .recorte__veiculo { flex-direction: column; align-items: center; gap: .2rem; font-size: 1.125rem; }
   .recorte__papel { font-size: 1.1875rem; }
@@ -921,12 +930,10 @@ section { position: relative; }
   .dor__fecho p { margin: 1.4rem 0 2.2rem; }
 
   /* fases do processo */
-  .momento { padding: 3.2rem 2.4rem 0 0; }
   .momento__fase { margin-bottom: 1.1rem; }
   .momento h3 { margin-bottom: .6rem; }
   .momento__quando { margin-bottom: 1.2rem; }
   .momento p { font-size: .9375rem; line-height: 1.6; }
-  .momentos__cta { margin-top: clamp(4rem, 8vw, 6rem); }
   .momentos__cta p { font-size: 1rem; }
 
   /* júri */
@@ -1045,9 +1052,8 @@ section { position: relative; }
   .btn { padding: .9rem 1.4rem; min-height: 3.25rem; }
   .hero__sub { margin: 1.6rem auto 2.4rem; }
 
-  .vozes li, .vozes li:nth-child(n) { font-size: 1.35rem; padding: 1rem 0; }
+  .vozes li { font-size: 1.35rem; padding: 1rem 0; }
   .dor__fecho h2 { font-size: 1.7rem; }
-  .momento { padding: 2.8rem 0; }
   .juri__citacao { font-size: 1.2rem; }
   .midia__titulo { font-size: clamp(2.8rem, 14vw, 4rem); }
   .midia__numeros strong { font-size: 2.4rem; }
@@ -1063,4 +1069,44 @@ section { position: relative; }
   .momento p, .pilar p, .passo p, .garantia p, .trajetoria span, .recorte__papel,
   .depo__item blockquote p, .faq__item summary, .faq__resposta p, .etapa__ajuda,
   .campo input, .campo textarea { font-size: 1.125rem; }
+}
+
+/* =========================================================
+   Ajustes de seções (17/12/2026)
+   Topo mais longe do menu; falas alinhadas e animadas; fases
+   que correm para o lado enquanto a página desce; recortes
+   retos e do mesmo tamanho.
+   ========================================================= */
+
+/* Topo: o texto começa mais abaixo do menu (no computador) */
+@media (min-width: 1101px), (min-width: 761px) and (orientation: landscape) {
+  .hero__conteudo { padding-top: calc(4.5rem + clamp(7rem, 17vh, 10rem)); }
+}
+
+/* Falas: uma de cada vez, palavra por palavra, e o fio se desenha antes */
+.js .vozes li + li::before { transform: scaleX(0); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * .7s - .2s); }
+.js .vozes.is-visivel li + li::before { transform: scaleX(1); }
+.js .vozes .palavra {
+  display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(.35em);
+  transition: opacity .8s var(--ease), filter .8s var(--ease), transform .8s var(--ease);
+  transition-delay: calc(var(--i) * .7s + var(--p) * .055s);
+}
+.js .vozes.is-visivel .palavra { opacity: 1; filter: none; transform: none; }
+.js .vozes__fonte { opacity: 0; transition: opacity 1s var(--ease) 3s; }
+.js .vozes.is-visivel + .vozes__fonte { opacity: 1; }
+.js .dor__fecho[data-revela] { transition-delay: .5s; }
+
+/* Fases em tela baixa: o parágrafo de introdução sai para os cartões caberem */
+.js .momentos.is-compacto .intro-sec p { display: none; }
+.js .momentos.is-compacto .intro-sec { margin-bottom: 1.25rem; }
+
+@media (max-width: 760px) {
+  .momentos { --fase: min(84vw, 21rem); }
+  .momento { padding-top: 2.2rem; }
+  .momento__cartao, .momentos__cta { padding: 1.4rem 1.3rem 1.6rem; }
+  .momentos__cta { margin-top: 2.2rem; }
+  /* espaço para o botão fixo do WhatsApp não cobrir os cartões */
+  .js .momentos.is-fixo .momentos__palco { padding-bottom: 5.5rem; }
+  .js .momentos.is-fixo .intro-sec { margin-bottom: 1.5rem; }
+  .js .momentos.is-fixo .intro-sec h2 + p { margin-top: 1rem; }
 }

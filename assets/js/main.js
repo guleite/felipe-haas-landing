@@ -41,15 +41,19 @@
   const emPe = window.matchMedia("(max-width: 760px), (max-width: 1100px) and (orientation: portrait)");
   const ponteiroFino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // Falas da seção da dor: cada palavra vira um pedaço que aparece em sequência
+  document.querySelectorAll("[data-vozes] > li").forEach((li, i) => {
+    li.style.setProperty("--i", i);
+    if (reduz) return;
+    const texto = li.textContent.trim();
+    li.setAttribute("aria-label", texto);
+    li.innerHTML = texto.split(/\s+/).map((p, k) => `<span class="palavra" aria-hidden="true" style="--p:${k}">${p}</span>`).join(" ");
+  });
+
   // Atraso em cascata para os grupos e para as fases
   document.querySelectorAll("[data-revela-grupo]").forEach((g) => {
     [...g.children].forEach((filho, i) => filho.style.setProperty("--i", i));
   });
-  const trilha = document.querySelector("[data-trilha]");
-  const fasesEmLinha = trilha && !window.matchMedia("(max-width: 1100px)").matches;
-  if (trilha) {
-    [...trilha.children].forEach((li, i) => li.style.setProperty("--i", fasesEmLinha ? i : 0));
-  }
 
   // Contagem dos números da seção Na mídia
   const contar = (el) => {
@@ -72,12 +76,8 @@
     if (el.classList.contains("midia__numeros")) el.querySelectorAll("[data-conta]").forEach(contar);
   };
   const alvos = [
-    ...document.querySelectorAll("[data-revela], [data-revela-grupo], [data-holofote], .midia__titulo, .midia__palco"),
+    ...document.querySelectorAll("[data-revela], [data-revela-grupo], [data-vozes], [data-holofote], .midia__titulo, .midia__palco"),
   ];
-  if (trilha) {
-    if (fasesEmLinha) alvos.push(trilha);
-    else alvos.push(...trilha.children);
-  }
   if (reduz || !("IntersectionObserver" in window)) {
     alvos.forEach(revelar);
   } else {
@@ -89,6 +89,95 @@
       });
     }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
     alvos.forEach((el) => obs.observe(el));
+  }
+
+  /* ---------- Fases: correm para o lado enquanto a página desce ----------
+     A seção ganha a altura do percurso lateral; o palco fica preso no topo
+     e o trilho anda na mesma medida da rolagem. */
+  const secFases = document.querySelector("[data-horizontal]");
+  if (secFases) {
+    const palco = secFases.querySelector(".momentos__palco");
+    const janela = secFases.querySelector(".momentos__janela");
+    const trilhoF = secFases.querySelector(".momentos__trilho");
+    const listaF = secFases.querySelector(".momentos__lista");
+    const fases = [...listaF.children];
+    let curso = 0, nos = [], esq = 0, pedidoF = 0, larguraF = 0, alturaF = 0;
+
+    const moverFases = () => {
+      pedidoF = 0;
+      if (!secFases.classList.contains("is-fixo")) return;
+      if (palco.scrollLeft) palco.scrollLeft = 0; // navegadores sem overflow: clip
+      const percurso = secFases.offsetHeight - palco.offsetHeight;
+      const p = percurso > 0 ? Math.min(1, Math.max(0, -secFases.getBoundingClientRect().top / percurso)) : 0;
+      trilhoF.style.setProperty("--x", (-p * curso).toFixed(1) + "px");
+      // a luz da linha é um ponto da tela: começa no 1º marcador e vai até onde o último
+      // marcador termina (no celular ele sai da tela, então a luz fica parada no meio)
+      const ult = nos.length - 1;
+      const foco0 = esq + nos[0] + (nos[1] - nos[0]) * 0.45; // a fase acende quando entra bem na tela
+      const foco1 = Math.max(esq + nos[ult] - curso, foco0);
+      const ponta = foco0 + p * (foco1 - foco0) - esq + p * curso; // na medida da lista
+      listaF.style.setProperty("--preenche", (Math.min(nos[ult], Math.max(nos[0], ponta)) - nos[0]).toFixed(1) + "px");
+      fases.forEach((f, i) => f.classList.toggle("is-aceso", nos[i] <= ponta + 1));
+    };
+    const medirFases = () => {
+      larguraF = window.innerWidth; alturaF = window.innerHeight;
+      secFases.classList.add("is-fixo");
+      secFases.style.height = "";
+      trilhoF.style.setProperty("--x", "0px");
+      curso = Math.max(0, trilhoF.scrollWidth - janela.clientWidth);
+      if (curso < 8) { // tudo cabe na tela: não precisa prender
+        secFases.classList.remove("is-fixo");
+        listaF.style.removeProperty("--preenche");
+        fases.forEach((f) => f.classList.add("is-aceso"));
+        return;
+      }
+      // a tela é baixa demais? primeiro tira o parágrafo; se ainda não couber, vira fileira de arrastar
+      const cabe = () => {
+        const cs = getComputedStyle(palco);
+        const precisa = [...palco.children].reduce((h, c) => h + c.offsetHeight, 0) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        return precisa <= palco.clientHeight;
+      };
+      secFases.classList.remove("is-compacto");
+      if (!cabe()) secFases.classList.add("is-compacto");
+      if (!cabe()) {
+        secFases.classList.remove("is-fixo", "is-compacto");
+        listaF.style.removeProperty("--preenche");
+        fases.forEach((f) => f.classList.add("is-aceso"));
+        return;
+      }
+      secFases.style.height = Math.round(palco.offsetHeight + curso) + "px";
+      const base = listaF.getBoundingClientRect().left;
+      esq = base - janela.getBoundingClientRect().left;
+      nos = fases.map((f) => { const r = f.querySelector(".momento__no").getBoundingClientRect(); return r.left + r.width / 2 - base; });
+      moverFases();
+    };
+
+    if (!reduz) {
+      medirFases();
+      window.addEventListener("scroll", () => { if (!pedidoF) pedidoF = requestAnimationFrame(moverFases); }, { passive: true });
+      let esperaF;
+      window.addEventListener("resize", () => {
+        // no celular a barra do navegador muda a altura a toda hora: só mede de novo se mudar de fato
+        if (window.innerWidth === larguraF && Math.abs(window.innerHeight - alturaF) < 120) return;
+        clearTimeout(esperaF); esperaF = setTimeout(medirFases, 150);
+      });
+      if (document.fonts) document.fonts.ready.then(medirFases);
+      window.addEventListener("load", medirFases);
+      // Teclado: ao focar um link fora da tela, a página rola até a fase aparecer
+      trilhoF.addEventListener("focusin", (e) => {
+        if (!secFases.classList.contains("is-fixo")) return;
+        const alvo = e.target.closest(".momento, .momentos__cta") || e.target;
+        // espera a rolagem que o próprio navegador faz ao focar, e corrige depois dela
+        setTimeout(() => {
+          palco.scrollLeft = 0; janela.scrollLeft = 0;
+          const pad = parseFloat(getComputedStyle(trilhoF).paddingLeft) || 0;
+          const desloc = alvo.getBoundingClientRect().left - trilhoF.getBoundingClientRect().left - pad;
+          const p = Math.min(1, Math.max(0, desloc / curso));
+          const topoSec = secFases.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: topoSec + p * (secFases.offsetHeight - palco.offsetHeight), behavior: "auto" });
+        }, 0);
+      });
+    }
   }
 
   // Paralaxe suave nas fotos grandes
